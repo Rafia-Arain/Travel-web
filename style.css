@@ -1,0 +1,273 @@
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box; 
+  font-family:Arial, sans-serif;
+  }
+  body {
+      background:#0b0b0b; 
+      color:#eee; 
+      line-height:1.6; 
+      overflow-x:hidden;
+    }
+
+    /* Navbar */
+nav {
+  position: fixed;
+  top:0;
+  left:0; 
+  width:100%;
+  display:flex; 
+  justify-content:space-between; 
+  align-items:center;
+  padding:20px 50px;
+  background: rgba(30,0,40,0.6);
+  backdrop-filter: blur(6px);
+  z-index:1000;
+}
+
+nav h1 {
+  color:#c77dff; 
+  font-size:24px;
+}
+
+nav .menu-toggle {
+  display:none;
+  font-size:26px;
+  color:#fff;
+  background:none;
+  border:none;
+  cursor:pointer;
+}
+
+nav ul {
+  list-style:none; display:flex; gap:25px;
+}
+
+nav ul li a {
+  color:#fff; text-decoration:none; font-weight:bold;
+  transition:color 0.3s, text-shadow 0.3s;
+}
+nav ul li a:hover {
+  color:#c77dff; text-shadow:0 0 10px #c77dff;
+}
+
+/* Mobile Styles */
+@media(max-width:768px){
+  nav .menu-toggle {
+    display:block;
+  }
+  nav .nav-links {
+    position:absolute;
+    top:70px; right:0;
+    background:#111;
+    flex-direction:column;
+    width:200px;
+    display:none;
+    padding:15px;
+    box-shadow:0 0 20px rgba(199,125,255,0.5);
+  }
+  nav .nav-links.show {
+    display:flex;
+  }
+  nav ul li {
+    margin:10px 0;
+  }
+}
+    /* Hero */
+    .hero {
+      height:100vh;
+      display:flex; 
+      flex-direction:column;
+      justify-content:center; 
+      align-items:center;
+      background:linear-gradient(rgba(0,0,0,0.6),rgba(20,0,40,0.8)),
+        url('https://t4.ftcdn.net/jpg/00/65/48/25/360_F_65482539_C0ZozE5gUjCafz7Xq98WB4dW6LAhqKfs.jpg') center/cover no-repeat;
+      text-align:center;
+      padding:0 20px;
+      animation: fadeIn 2s ease;
+    }
+    .hero h2 {
+      font-size:50px;
+       color:#fff; 
+       margin-bottom:20px;
+      text-shadow:0 0 15px #c77dff;
+      animation: zoomIn 1.5s ease;
+    }
+    .search-box {
+      background:#111; 
+      padding:20px; 
+      border-radius:12px;
+      display:flex; 
+      gap:10px; 
+      flex-wrap:wrap;
+      box-shadow:0 0 25px rgba(199,125,255,0.8);
+      animation: fadeUp 2s ease;
+    }
+    .search-box input, .search-box select, .search-box button {
+      padding:10px 15px;
+      border:none; 
+      border-radius:8px; 
+      font-size:16px;
+    }
+    .search-box input, .search-box select {
+      flex:1;
+    }
+    .search-box button {
+      background:#c77dff; 
+      color:#fff; 
+      cursor:pointer; 
+      transition:0.3s;
+    }
+    .search-box button:hover {
+      background:#a84dff; 
+      box-shadow:0 0 15px #c77dff;
+    }
+
+    /* Sections */
+    section {
+      padding:80px 50px;
+    }
+    h3.section-title {
+      text-align:center; 
+      font-size:32px; 
+      margin-bottom:50px; 
+      color:#c77dff;
+      animation: fadeIn 1.5s ease;
+    }
+
+    .cards {
+      display:grid; 
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); 
+      gap:30px;
+    }
+    .card {
+      background:#111; 
+      padding:20px; 
+      border-radius:15px; 
+      text-align:center;
+      box-shadow:0 0 25px rgba(199,125,255,0.5);
+      transition:transform 0.4s, box-shadow 0.4s;
+      opacity:0; transform:translateY(30px);
+    }
+    .card img {
+      width:100%; 
+      border-radius:12px; 
+      margin-bottom:15px;
+    }
+    .card:hover {
+      transform:translateY(-10px) scale(1.03);
+      box-shadow:0 0 40px rgba(199,125,255,0.9);
+    }
+
+    /* Gallery */
+    .gallery {
+      display:grid; 
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+       gap:20px;
+      }
+    .gallery img {
+      width:100%; border-radius:12px;
+      box-shadow:0 0 20px rgba(199,125,255,0.6);
+      transition:0.4s;
+      opacity:0; transform:scale(0.9);
+    }
+    .gallery img:hover {
+      transform:scale(1.08);
+      box-shadow:0 0 35px #c77dff;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      position:relative;
+       max-width:900px;
+        margin:0 auto; 
+        overflow:hidden;
+      }
+    .testimonial-slide {
+      display:flex; 
+      transition:transform 0.6s;
+    }
+    .testimonial {
+      min-width:100%;
+       padding:30px; 
+       background:#111; 
+       border-radius:12px;
+      box-shadow:0 0 25px rgba(199,125,255,0.6);
+    }
+    .testimonial p {margin-bottom:15px;}
+    .testimonial h4 {color:#c77dff;}
+
+    /* FAQ */
+    .faq-item {
+      margin-bottom:15px;
+       background:#111; 
+       padding:15px; 
+       border-radius:8px;
+      box-shadow:0 0 20px rgba(199,125,255,0.5);
+    }
+    .faq-item h4 {
+      cursor:pointer; 
+      color:#c77dff;
+    }
+    .faq-item p {
+      display:none;
+       margin-top:10px;
+      }
+
+    /* Contact */
+    .contact form {
+      max-width:600px; 
+      margin:0 auto; 
+      display:flex; 
+      flex-direction:column; 
+      gap:15px;
+    }
+    .contact input, .contact textarea {
+      padding:12px; 
+      border:none; 
+      border-radius:8px;
+    }
+    .contact button {
+      background:#c77dff;
+       color:#fff; padding:12px; 
+       border:none; border-radius:8px; 
+       cursor:pointer;
+      transition:0.3s;
+    }
+    .contact button:hover {
+      background:#a84dff;
+       box-shadow:0 0 15px #c77dff;
+    }
+
+    /* Footer */
+    footer {
+      background:#111; 
+      padding:30px; 
+      text-align:center; 
+      color:#888;
+    }
+    footer a {
+      color:#c77dff;
+      text-decoration:none;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from{opacity:0;} to{opacity:1;}
+    }
+    @keyframes fadeUp {
+      from{opacity:0; transform:translateY(40px);} to{opacity:1; transform:translateY(0);}
+    }
+    @keyframes fadeDown {
+      from{opacity:0; transform:translateY(-40px);} to{opacity:1; transform:translateY(0);}
+    }
+    @keyframes zoomIn {
+      from{opacity:0; transform:scale(0.8);} to{opacity:1; transform:scale(1);}
+  }
+
+    /* Scroll visible animation */
+    .visible {
+    opacity:1 !important; 
+    transform:none !important;
+  }
